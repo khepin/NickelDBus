@@ -16,6 +16,9 @@ override CXXFLAGS += -Wall -Wextra -Werror -Wno-missing-field-initializers
 override CFLAGS   += -DNDB_DBUS_IFACE_NAME='"$(DBUS_IFACE_NAME)"'
 override CXXFLAGS += -DNDB_DBUS_IFACE_NAME='"$(DBUS_IFACE_NAME)"'
 
+# NickelMenu v0.6.0 sources expect these from its own Makefile
+override CPPFLAGS += -DNM_CONFIG_DIR='"/mnt/onboard/.adds/nm"' -DNM_CONFIG_DIR_DISP='"KOBOeReader/.adds/nm"'
+
 override PKGCONF  += Qt5DBus Qt5Widgets
 
 override MOCS 	  += src/ndb/NDBDbus.h src/ndb/NDBCfmDlg.h src/ndb/NDBWidgets.h $(IFACE_DIR)/ndb_adapter.h
